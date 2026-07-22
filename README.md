@@ -25,7 +25,7 @@ CONTENT.md    → every business fact on the site, real vs. placeholder, and whe
 | **Est.** | June 2025 |
 
 - **Palette**: pixel-sampled directly from `Vital Mpact logo.jpg` via a full-image color-cluster scan (not eyeballed) — the logo's V/M mark is an **orange→red gradient**, not a flat color, so `--brand-gradient` (`oklch(65.5% 0.201 41)` → `oklch(56.1% 0.221 30.6)`) is the site's primary accent, reused literally in gradient text, tile borders, CTA fills, and hover states. Near-black `--ink` (`oklch(15.9% 0 90)`) sampled from the mark's legs and the "MPACT" wordmark. Full derivation in [`CONTENT.md`](CONTENT.md).
-- **Type**: Poppins (display, 700–900) + Inter (body/UI, 400–700), loaded via Google Fonts — matched to the logo wordmark's bold, geometric, pointed-apex letterforms.
+- **Type**: Poppins (display, 700–900) + Figtree (body/UI, 400–700), loaded via Google Fonts — Poppins matched to the logo wordmark's bold, geometric, pointed-apex letterforms; Figtree chosen as a warmer, less-ubiquitous body grotesk than the Inter/DM Sans default.
 - **Layout**: a non-crowded **Bento grid** of rounded tiles at varying spans — the featured tile in each grid (hero photo, Fitness Gym, the map) is deliberately larger; size communicates hierarchy instead of a uniform card wall. Full design rationale in [`.impeccable.md`](.impeccable.md).
 
 ## Architecture
@@ -115,8 +115,10 @@ Full setup, Docker, and production checklist: see `dashboard/docs/setup.md` and 
 ## Before launch
 
 - Replace every placeholder listed in [`CONTENT.md`](CONTENT.md): real venue/court photography in place of the stock photos currently used (the Pickleball Court photo is a racket-sport stand-in and is the top-priority replacement — no verified pickleball-specific stock photo was available at build time), confirmed exact opening/closing hours, and a confirmed Messenger/Facebook profile URL (the site currently links to a Facebook page *search* for the exact business name, not a direct profile, since no URL was supplied).
-- Fonts are currently loaded from Google Fonts (`<link>` in `<head>`); self-host the Poppins/Inter woff2 files under `site/assets/fonts/` if you want a fully dependency-free deploy, same pattern the CSS already expects.
+- Fonts are currently loaded from Google Fonts (`<link>` in `<head>`); self-host the Poppins/Figtree woff2 files under `site/assets/fonts/` if you want a fully dependency-free deploy, same pattern the CSS already expects.
 
 ## Repository history
 
 Git history was reset as part of this rebrand — this is the first commit under the Vital Mpact brand. The prior RK Fitness history was preserved as a local bundle before the reset (outside this repo) rather than deleted outright. No remote is configured on this fresh repository; re-add `origin` yourself (`git remote add origin <url>`) if you want to push it.
+#   V i t a l - M p a c t  
+ 

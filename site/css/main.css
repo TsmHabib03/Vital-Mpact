@@ -20,7 +20,7 @@
   --paper:        oklch(98%   0.004 45);
   --paper-raised: oklch(99.2% 0.003 45);
   --line:         oklch(90%   0.007 45);
-  --dim:          oklch(58%   0.010 45);
+  --dim:          oklch(52%   0.010 45); /* darkened from an initial 58% — failed WCAG AA (4.05:1) on paper at the small sizes .tile-kicker/.fine-print actually use it at */
   --muted:        oklch(44%   0.012 45);
   --ink:          oklch(16%   0.004 45); /* rgb(13,13,13) sampled from the logo's M legs / MPACT wordmark */
   --ink-deep:     oklch(9%    0.003 45);
@@ -36,13 +36,13 @@
   --on-brand:    oklch(99%   0.006 45);
 
   --brand-gradient:      linear-gradient(135deg, var(--orange), var(--red));
-  --brand-gradient-soft: linear-gradient(135deg, oklch(65.5% 0.201 41 / 0.10), oklch(56.1% 0.221 30.6 / 0.10));
   --brand-gradient-wash: linear-gradient(155deg, oklch(65.5% 0.201 41 / 0.55), oklch(20% 0.05 30 / 0.55) 80%);
 
   /* Type — Poppins (display) echoes the wordmark's geometric, pointed-apex
-     letterforms; Inter (body/UI) for dense bento content and numerals. */
+     letterforms; Figtree (body/UI) for dense bento content and numerals —
+     a warmer, less-ubiquitous grotesk than the Inter/DM Sans default. */
   --font-display: "Poppins", "Segoe UI", sans-serif;
-  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
   --text-xs:  0.75rem;
   --text-sm:  0.875rem;
   --text-md:  1rem;
@@ -110,14 +110,17 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { max-width: var(--measure); }
+p { max-width: var(--measure); text-wrap: pretty; }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
 ::selection { background: var(--orange); color: var(--on-brand); }
 
 :focus-visible {
-  outline: 2px solid var(--red-deep);
+  /* orange, not red-deep: red-deep only clears WCAG's 3:1 non-text
+     contrast minimum against the paper background (2.68:1 on ink-deep —
+     the footer and dark tiles would fail); orange clears 3:1 on both. */
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 
@@ -153,45 +156,13 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 .section { padding-block: var(--section-pad); }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-md);
-  padding: 0.4em 0.9em 0.4em 0.7em;
-  border-radius: 999px;
-  background: var(--brand-gradient-soft);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--red-deep);
-}
-.eyebrow .dot {
-  width: 0.5em; height: 0.5em;
-  border-radius: 50%;
-  background: var(--brand-gradient);
-  flex-shrink: 0;
-}
-.js .eyebrow .dot { animation: pulse 2.4s var(--ease-out) infinite; }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
 .section-head { margin-bottom: clamp(2rem, 5vw, 3rem); max-width: 46rem; }
 .section-title { font-size: var(--text-2xl); margin-bottom: var(--space-sm); }
 .section-lede { color: var(--muted); font-size: var(--text-lg); font-weight: 400; }
 
-/* Gradient text — used sparingly, once per section max, for the single word
-   that should read as "the brand's mark speaking," not decoration. */
-.text-gradient {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* A single solid-color word, not decoration — the "8" character, called out
+   the same way the logo's own tagline lockup calls it out. */
+.text-accent { color: var(--orange); }
 
 /* Scroll reveal — only when JS is present; killed under reduced motion */
 .js [data-reveal] {
@@ -316,9 +287,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .wordmark small {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--red-deep);
   margin-top: 0.25em;
@@ -526,11 +497,15 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   .hero-intro { margin-bottom: 0; }
 }
 
-/* The hero's bento grid is always 2 columns (never the page-level 4) since
-   it's either full-width on its own row or sharing half the viewport with
-   the intro text above 72rem — 4 columns would squeeze the photo tile too
-   narrow in the side-by-side layout. */
-.bento-grid.hero-grid { grid-template-columns: repeat(2, 1fr); }
+/* Above the mobile single-column breakpoint, the hero's bento grid is
+   always 2 columns (never the page-level 4) since it's either full-width
+   on its own row or sharing half the viewport with the intro text above
+   72rem — 4 columns would squeeze the photo tile too narrow. Scoped to
+   min-width:34rem so it doesn't fight the mobile 1-column collapse below
+   that (higher specificity would otherwise always win). */
+@media (min-width: 34rem) {
+  .bento-grid.hero-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 .hero-title {
   font-size: var(--text-hero);
@@ -538,20 +513,19 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   margin-bottom: var(--space-lg);
   color: var(--ink);
 }
-.hero-title span { display: block; }
+.hero-title > span { display: block; }
 
-.js .hero-title span {
+.js .hero-title > span {
   opacity: 0;
   transform: translateY(0.3em);
   animation: rise var(--t-slow) var(--ease-out) forwards;
 }
-.js .hero-title span:nth-child(2) { animation-delay: 120ms; }
-.js .hero-title span:nth-child(3) { animation-delay: 240ms; }
-.js .hero-intro .eyebrow, .js .hero-sub, .js .hero-cta {
+.js .hero-title > span:nth-child(2) { animation-delay: 120ms; }
+.js .hero-title > span:nth-child(3) { animation-delay: 240ms; }
+.js .hero-sub, .js .hero-cta {
   opacity: 0;
   animation: fade-up var(--t-slow) var(--ease-out) forwards;
 }
-.js .hero-intro .eyebrow { animation-delay: 40ms; }
 .js .hero-sub { animation-delay: 320ms; }
 .js .hero-cta { animation-delay: 440ms; }
 
@@ -687,10 +661,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   font-size: clamp(2.5rem, 9vw, 7rem);
   line-height: 0.95;
   color: transparent;
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  opacity: 0.9;
+  -webkit-text-stroke: 1.5px var(--orange);
+  text-stroke: 1.5px var(--orange);
+  opacity: 0.85;
   user-select: none;
   margin-bottom: var(--space-2xl);
 }
@@ -727,6 +700,5 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
     transition-duration: 0.01ms !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .js .hero-title span, .js .hero-intro .eyebrow, .js .hero-sub, .js .hero-cta { opacity: 1; transform: none; animation: none; }
-  .eyebrow .dot { animation: none; }
+  .js .hero-title > span, .js .hero-sub, .js .hero-cta { opacity: 1; transform: none; animation: none; }
 }
