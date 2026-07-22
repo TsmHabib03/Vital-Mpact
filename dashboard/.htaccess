@@ -1,0 +1,37 @@
+# SECURITY: Root .htaccess for defense-in-depth
+# Assumes document root is set to ./public/ in your web server config
+# This file protects the src/, vendor/, views/, and other sensitive directories
+# NOTE: <Directory> blocks are NOT valid in .htaccess — removed to prevent HTTP 500.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If someone accesses the root, redirect to public
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+# Block access to sensitive directories and files
+<FilesMatch "\.(env|env\..*|ini|log|sql|sh|bash|md|json|lock|yml|yaml|dockerfile|gitignore|dockerignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block dotfiles
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>

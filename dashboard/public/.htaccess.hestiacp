@@ -1,0 +1,24 @@
+# HestiaCP Compatible .htaccess
+# Note: HestiaCP disables <IfModule>, RewriteEngine restrictions, so use basic syntax
+
+# Disable directory listing
+Options -Indexes
+
+# Enable mod_rewrite for front-controller routing
+RewriteEngine On
+RewriteBase /
+
+# Don't rewrite requests for existing files/directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything to index.php
+RewriteRule ^ index.php [QSA,L]
+
+# Prevent PHP execution in uploads directory
+RewriteRule ^uploads/.*\.php$ - [F,L]
+
+# Deny access to hidden files
+<FilesMatch "^\.">
+    Deny from all
+</FilesMatch>

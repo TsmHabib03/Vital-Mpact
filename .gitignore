@@ -1,0 +1,13 @@
+# Secrets — never commit real credentials
+dashboard/k8s/01-secrets.yaml
+dashboard/.env
+dashboard/docker/cloudflared/credentials.json
+
+# Runtime-generated, not source
+dashboard/storage/logs/*.log
+dashboard/vendor/
+node_modules/
+
+# OS cruft
+.DS_Store
+Thumbs.db
